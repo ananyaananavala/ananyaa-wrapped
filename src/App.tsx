@@ -19,12 +19,12 @@ function LightField() {
       </div>
       <div className="ripples ripples-top" aria-hidden="true">
         {Array.from({ length: 5 }, (_, i) => (
-          <i key={i} style={{ top: `${i * 26}px`, width: `${100 - i * 6}%`, opacity: 0.9 - i * 0.12 }} />
+          <i key={i} style={{ top: `${i * 22}px` }} />
         ))}
       </div>
       <div className="ripples ripples-bottom" aria-hidden="true">
         {Array.from({ length: 5 }, (_, i) => (
-          <i key={i} style={{ bottom: `${i * 26}px`, width: `${100 - i * 6}%`, opacity: 0.9 - i * 0.12 }} />
+          <i key={i} style={{ bottom: `${i * 22}px` }} />
         ))}
       </div>
     </>
