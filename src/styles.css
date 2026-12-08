@@ -691,8 +691,43 @@ h1, h2, h3, p, ul { margin: 0; }
 
 .points,
 .duo,
-.groups {
+.groups,
+.set {
   text-align: left;
+}
+
+.set {
+  width: min(100%, 740px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.slide:has(.set) .body {
+  justify-content: flex-start;
+}
+
+.set article h2 {
+  margin: 0;
+  font-family: Outfit, "Avenir Next", sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.set .statline {
+  margin: 0.2rem 0 0;
+  font-family: Outfit, "Avenir Next", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.set .link-btn {
+  margin-inline: 0;
+  min-height: 48px;
 }
 
 .points {
