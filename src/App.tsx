@@ -206,6 +206,8 @@ export function App() {
       }}
     >
       <div className="field" />
+      <div className="smear smear-top" aria-hidden="true" />
+      <div className="smear smear-bottom" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <Waveform />
       <nav className="progress" aria-label="Story progress">

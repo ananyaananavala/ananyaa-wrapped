@@ -35,6 +35,9 @@ export const slides: Slide[] = [
           <span>Ananyaa</span>
           <span className="accent">Wrapped</span>
         </h1>
+        <div className="gem" aria-hidden="true">
+          <span className="gem-core" />
+        </div>
         <p className="lede">Computer science at George Mason University.</p>
         <button type="button" className="play-xl" onClick={onPlay}>
           <span className="play-xl-mark" aria-hidden="true">
