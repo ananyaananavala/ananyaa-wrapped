@@ -1,26 +1,33 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { playSlideTone, setSoundEnabled } from "./audio";
 import { slides, type Actions } from "./slides";
-import { DURATION_MS, themes } from "./theme";
+import { DURATION_MS, slideTone, themes } from "./theme";
 import "./styles.css";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-function Waveform() {
+function LightField() {
   return (
-    <div className="wave" aria-hidden="true">
-      {Array.from({ length: 42 }, (_, i) => (
-        <i
-          key={i}
-          style={{
-            animationDelay: `${(i % 7) * 0.11}s`,
-            animationDuration: `${0.85 + (i % 5) * 0.14}s`,
-          }}
-        />
-      ))}
-    </div>
+    <>
+      <div className="blobs" aria-hidden="true">
+        <i className="blob blob-a" />
+        <i className="blob blob-b" />
+        <i className="blob blob-c" />
+        <i className="blob blob-d" />
+      </div>
+      <div className="ripples ripples-top" aria-hidden="true">
+        {Array.from({ length: 5 }, (_, i) => (
+          <i key={i} style={{ top: `${i * 26}px`, width: `${100 - i * 6}%`, opacity: 0.9 - i * 0.12 }} />
+        ))}
+      </div>
+      <div className="ripples ripples-bottom" aria-hidden="true">
+        {Array.from({ length: 5 }, (_, i) => (
+          <i key={i} style={{ bottom: `${i * 26}px`, width: `${100 - i * 6}%`, opacity: 0.9 - i * 0.12 }} />
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -188,6 +195,7 @@ export function App() {
 
   const slide = slides[index];
   const theme = themes[slide.theme];
+  const tone = slideTone[slide.id] ?? theme.ink;
   const actions: Actions = { onPlay: start, onReplay: replay };
 
   return (
@@ -196,20 +204,18 @@ export function App() {
       data-theme={slide.theme}
       data-playing={playing ? "true" : "false"}
       style={{
-        ["--ink" as string]: theme.ink,
-        ["--muted" as string]: theme.muted,
+        ["--ink" as string]: tone,
+        ["--muted" as string]: tone,
         ["--solid" as string]: theme.solid,
-        ["--accent" as string]: theme.accent,
+        ["--accent" as string]: tone,
         ["--track" as string]: theme.track,
         ["--field" as string]: theme.field,
         ["--dur" as string]: `${DURATION_MS}ms`,
       }}
     >
       <div className="field" />
-      <div className="smear smear-top" aria-hidden="true" />
-      <div className="smear smear-bottom" aria-hidden="true" />
+      <LightField />
       <div className="grain" aria-hidden="true" />
-      <Waveform />
       <nav className="progress" aria-label="Story progress">
         <ol>
           {slides.map((item, i) => (
